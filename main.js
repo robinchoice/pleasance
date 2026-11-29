@@ -64,8 +64,7 @@ function initTheme() {
 
 // ── Init ───────────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
-  const savedLang = localStorage.getItem('pleasance-lang') || 'de';
-  if (savedLang !== 'de') applyLanguage(savedLang);
+  if (localStorage.getItem('pleasance-lang') === 'en') applyLanguage('en');
   document.getElementById('langToggle').addEventListener('click', () => {
     applyLanguage(document.documentElement.lang === 'de' ? 'en' : 'de');
   });

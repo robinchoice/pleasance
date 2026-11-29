@@ -125,7 +125,7 @@ app.post('/savor/feedback', async (c) => {
   let image: { extension: string, content: string } | null = null
   if (screenshot != null) {
     const match = typeof screenshot === 'string' ? SCREENSHOT.exec(screenshot) : null
-    if (!match || Buffer.byteLength(match[2], 'base64') > 3 * 1024 * 1024) {
+    if (!match || match[2].length % 4 !== 0 || Buffer.byteLength(match[2], 'base64') > 3 * 1024 * 1024) {
       return c.json({ error: 'Invalid screenshot' }, 400)
     }
     image = { extension: match[1] === 'jpeg' ? 'jpg' : 'png', content: match[2] }
