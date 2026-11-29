@@ -2,11 +2,10 @@
 
 // ── i18n ───────────────────────────────────────────────────────────────────
 function getI18nValue(key) {
-  return key.split('.').reduce((obj, part) => (obj == null ? obj : obj[part]), I18N);
+  return key.split('.').reduce((obj, part) => obj?.[part], I18N);
 }
 
 function translate(el, key) {
-  el.dataset.i18n = key;
   const val = getI18nValue(key)?.[document.documentElement.lang];
   if (!val) return;
   if (/<[a-z][\s\S]*>/i.test(val)) {

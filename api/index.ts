@@ -83,9 +83,7 @@ async function github(path: string, method: string, token: string, body: unknown
   }
 }
 
-app.use('/savor/feedback', bodyLimit({ maxSize: 5 * 1024 * 1024 }))
-
-app.post('/savor/feedback', async (c) => {
+app.post('/savor/feedback', bodyLimit({ maxSize: 5 * 1024 * 1024 }), async (c) => {
   // The Savor daemon sends JSON. Requiring it keeps browsers out: a cross-origin
   // JSON request needs a CORS preflight, which this route never answers.
   if (!c.req.header('content-type')?.startsWith('application/json')) {
