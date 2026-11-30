@@ -5,8 +5,8 @@ function getI18nValue(key) {
   return key.split('.').reduce((obj, part) => obj?.[part], I18N);
 }
 
-function translate(el, key) {
-  const val = getI18nValue(key)?.[document.documentElement.lang];
+function translate(el) {
+  const val = getI18nValue(el.dataset.i18n)?.[document.documentElement.lang];
   if (!val) return;
   if (/<[a-z][\s\S]*>/i.test(val)) {
     el.innerHTML = val;
@@ -20,7 +20,7 @@ function applyLanguage(lang) {
   localStorage.setItem('pleasance-lang', lang);
 
   // Translate all [data-i18n] elements
-  document.querySelectorAll('[data-i18n]').forEach(el => translate(el, el.dataset.i18n));
+  document.querySelectorAll('[data-i18n]').forEach(translate);
 
   // App screenshots with an English version
   document.querySelectorAll('img[data-en-src]').forEach(img => {
