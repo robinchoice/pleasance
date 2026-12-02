@@ -50,7 +50,7 @@ rounded:
 
 ## Überblick
 
-Pleasance ist der Name, unter dem Robin Wahl kleine Apps baut. Die Seite ist bewusst klein: eine Startseite „Ich baue kleine Apps.“ mit den Apps, die live sind, je ein App-Block, darunter nur Impressum und Datenschutz. Keine Angebote, keine Preise, keine Projektzahlen.
+Pleasance ist der Name, unter dem Robin Wahl Software baut, die den Menschen gehört, die sie nutzen. Die Seite ist bewusst klein: eine Startseite „Software, die dir gehört.“ mit den Apps, die live sind, je ein App-Block, darunter nur Impressum und Datenschutz. Keine Angebote, keine Preise, keine Projektzahlen.
 
 Haltung: Eigentum vor Miete, Open Source zuerst, Sorgfalt vor Tempo. Die Seite beweist das selbst: keine Cookies, keine Tracker von Dritten, Schriften auf eigenem Server. Keine Infrastruktur-Details (Hosts, Anbieter, Server) auf die Seite.
 
