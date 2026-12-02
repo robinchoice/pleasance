@@ -1,6 +1,6 @@
 # Pleasance
 
-> Pleasance ist Robin Wahl aus Freiburg im Breisgau. Robin baut kleine Apps mit KI-Agenten, alle Open Source und selbst betrieben.
+> Software, die dir gehört (Software that's yours): quelloffen, selbst betreibbar und jederzeit wieder zu verlassen, die Daten bleiben bei den Menschen, die sie nutzen. Pleasance ist Robin Wahl aus Freiburg im Breisgau, Robin baut die Apps mit KI-Agenten.
 
 ## Apps
 

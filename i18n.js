@@ -4,12 +4,12 @@
 const I18N_META = {
   home: {
     title: {
-      de: 'Kleine Apps von Robin Wahl — Pleasance',
-      en: 'Small apps by Robin Wahl — Pleasance',
+      de: 'Software, die dir gehört — Pleasance',
+      en: 'Software that\'s yours — Pleasance',
     },
     desc: {
-      de: 'Lieblingsdöner, Songgate, Savor und Music Hub: kleine Open-Source-Apps von Robin Wahl aus Freiburg, mit KI-Agenten gebaut und selbst betrieben.',
-      en: 'Lieblingsdöner, Songgate, Savor and Music Hub: small open source apps by Robin Wahl from Freiburg, Germany, built with AI agents and self-hosted.',
+      de: 'Software, die dir gehört: quelloffen, selbst betreibbar, deine Daten bleiben deine. Lieblingsdöner, Songgate, Savor und Music Hub von Robin Wahl aus Freiburg, mit KI-Agenten gebaut.',
+      en: 'Software that\'s yours: open source, self-hostable, your data stays yours. Lieblingsdöner, Songgate, Savor and Music Hub by Robin Wahl from Freiburg, Germany, built with AI agents.',
     },
   },
 };
@@ -28,10 +28,10 @@ const I18N = {
 
   // ── index.html ────────────────────────────────────────────────────────────
   home: {
-    h1:   { de: 'Ich baue kleine Apps.', en: 'I build small apps.' },
+    h1:   { de: 'Software, die dir gehört.', en: 'Software that\'s yours.' },
     lead: {
-      de: 'Robin Wahl aus Freiburg. Lebenslauf auf <a href="https://www.linkedin.com/in/robinwahl359">LinkedIn</a>.',
-      en: 'Robin Wahl from Freiburg, Germany. CV on <a href="https://www.linkedin.com/in/robinwahl359">LinkedIn</a>.',
+      de: 'Quelloffen, selbst betreibbar, deine Daten bleiben deine: gebaut von <a href="https://www.linkedin.com/in/robinwahl359">Robin&nbsp;Wahl</a> aus Freiburg mit KI-Agenten.',
+      en: 'Open source, self-hostable, your data stays yours: built by <a href="https://www.linkedin.com/in/robinwahl359">Robin&nbsp;Wahl</a> from Freiburg, Germany, with AI agents.',
     },
   },
 
