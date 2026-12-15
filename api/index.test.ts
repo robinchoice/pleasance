@@ -78,9 +78,16 @@ describe('/savor/feedback', () => {
 
     test('truncates long titles by grapheme', async () => {
       githubRequests.length = 0
+      const text = '👍'.repeat(80)
+      expect((await json('/savor/feedback', { ...valid, text })).status).toBe(200)
+      expect(githubRequests[0].body.title).toBe(`${'👍'.repeat(69)}…`)
+    })
+
+    test('keeps long emoji titles under the GitHub length limit', async () => {
+      githubRequests.length = 0
       const text = '👩‍💻'.repeat(80)
       expect((await json('/savor/feedback', { ...valid, text })).status).toBe(200)
-      expect(githubRequests[0].body.title).toBe(`${'👩‍💻'.repeat(69)}…`)
+      expect(githubRequests[0].body.title).toBe(`${'👩‍💻'.repeat(50)}…`)
     })
 
     test('reports GitHub failures as 502', async () => {

@@ -141,8 +141,17 @@ app.post('/savor/feedback', bodyLimit({ maxSize: 5 * 1024 * 1024 }), async (c) =
   const countedIn = feedbackWindow
 
   const firstLine = message.split('\n')[0].trim()
+  // GitHub rejects titles over 256 characters, so cut by length as well as by grapheme.
   const titleChars = Array.from(graphemes.segment(firstLine), ({ segment }) => segment)
-  const title = titleChars.length > 70 ? `${titleChars.slice(0, 69).join('')}…` : firstLine
+  let title = firstLine
+  if (titleChars.length > 70 || firstLine.length > 250) {
+    title = ''
+    for (const char of titleChars.slice(0, 69)) {
+      if (title.length + char.length > 250) break
+      title += char
+    }
+    title += '…'
+  }
   const sections = [message]
   let committed = false
 
