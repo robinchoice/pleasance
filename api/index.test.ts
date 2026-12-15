@@ -16,8 +16,8 @@ const { app } = await import('./index.ts')
 afterAll(() => github.stop(true))
 
 let ipCounter = 0
-const json = (path: string, body: unknown, headers: Record<string, string> = {}) =>
-  app.request(path, {
+const feedback = (body: unknown, headers: Record<string, string> = {}) =>
+  app.request('/savor/feedback', {
     method:  'POST',
     headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': `10.0.0.${++ipCounter}`, ...headers },
     body:    typeof body === 'string' ? body : JSON.stringify(body),
@@ -31,28 +31,28 @@ describe('/savor/feedback', () => {
   const valid = { text: 'Button does nothing\n\nSteps: click it', context: [['Agents', 'claude 2.1']] }
 
   test('only accepts JSON', async () => {
-    const response = await json('/savor/feedback', valid, { 'Content-Type': 'text/plain' })
+    const response = await feedback(valid, { 'Content-Type': 'text/plain' })
     expect(response.status).toBe(415)
   })
 
   test('validates text, context and screenshot', async () => {
-    expect((await json('/savor/feedback', '[]')).status).toBe(400)
-    expect((await json('/savor/feedback', { ...valid, text: '   ' })).status).toBe(400)
-    expect((await json('/savor/feedback', { ...valid, text: 'x'.repeat(4001) })).status).toBe(400)
-    expect((await json('/savor/feedback', { ...valid, context: [['too', 'few', 'cols']] })).status).toBe(400)
-    expect((await json('/savor/feedback', { ...valid, context: { Agents: 'claude' } })).status).toBe(400)
-    expect((await json('/savor/feedback', { ...valid, screenshot: 'data:image/gif;base64,R0lGODlh' })).status).toBe(400)
-    expect((await json('/savor/feedback', { ...valid, screenshot: 'https://example.org/x.png' })).status).toBe(400)
+    expect((await feedback('[]')).status).toBe(400)
+    expect((await feedback({ ...valid, text: '   ' })).status).toBe(400)
+    expect((await feedback({ ...valid, text: 'x'.repeat(4001) })).status).toBe(400)
+    expect((await feedback({ ...valid, context: [['too', 'few', 'cols']] })).status).toBe(400)
+    expect((await feedback({ ...valid, context: { Agents: 'claude' } })).status).toBe(400)
+    expect((await feedback({ ...valid, screenshot: 'data:image/gif;base64,R0lGODlh' })).status).toBe(400)
+    expect((await feedback({ ...valid, screenshot: 'https://example.org/x.png' })).status).toBe(400)
   })
 
   test('keys the limit on the proxy-appended address, not client-supplied ones', async () => {
-    const request = (i: number) => json('/savor/feedback', { ...valid, text: '' }, { 'X-Forwarded-For': `1.2.3.${i}, 10.1.0.2` })
+    const request = (i: number) => feedback({ ...valid, text: '' }, { 'X-Forwarded-For': `1.2.3.${i}, 10.1.0.2` })
     for (let i = 0; i < 5; i++) expect((await request(i)).status).toBe(400)
     expect((await request(5)).status).toBe(429)
   })
 
   test('answers 503 without a token', async () => {
-    expect((await json('/savor/feedback', valid)).status).toBe(503)
+    expect((await feedback(valid)).status).toBe(503)
     expect(githubRequests).toHaveLength(0)
   })
 
@@ -63,7 +63,7 @@ describe('/savor/feedback', () => {
     test('files an issue with the screenshot and a context table', async () => {
       githubRequests.length = 0
       const screenshot = `data:image/png;base64,${Buffer.from('png').toString('base64')}`
-      const response = await json('/savor/feedback', { ...valid, screenshot, context: [['A | B', 'line\nbreak']] })
+      const response = await feedback({ ...valid, screenshot, context: [['A | B', 'line\nbreak']] })
       expect(response.status).toBe(200)
       expect(githubRequests.map((r) => [r.method, r.path.replace(/[0-9a-f-]{36}/, 'UUID')])).toEqual([
         ['PUT', '/repos/robinchoice/savor-feedback/contents/screenshots/UUID.png'],
@@ -79,20 +79,20 @@ describe('/savor/feedback', () => {
     test('truncates long titles by grapheme', async () => {
       githubRequests.length = 0
       const text = '👍'.repeat(80)
-      expect((await json('/savor/feedback', { ...valid, text })).status).toBe(200)
+      expect((await feedback({ ...valid, text })).status).toBe(200)
       expect(githubRequests[0].body.title).toBe(`${'👍'.repeat(69)}…`)
     })
 
     test('keeps long emoji titles under the GitHub length limit', async () => {
       githubRequests.length = 0
       const text = '👩‍💻'.repeat(80)
-      expect((await json('/savor/feedback', { ...valid, text })).status).toBe(200)
+      expect((await feedback({ ...valid, text })).status).toBe(200)
       expect(githubRequests[0].body.title).toBe(`${'👩‍💻'.repeat(50)}…`)
     })
 
     test('reports GitHub failures as 502', async () => {
       github.reload({ fetch: () => new Response('nope', { status: 500 }) })
-      expect((await json('/savor/feedback', valid)).status).toBe(502)
+      expect((await feedback(valid)).status).toBe(502)
     })
   })
 })

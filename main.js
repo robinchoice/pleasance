@@ -1,12 +1,9 @@
 'use strict';
 
 // ── i18n ───────────────────────────────────────────────────────────────────
-function getI18nValue(key) {
-  return key.split('.').reduce((obj, part) => obj?.[part], I18N);
-}
-
 function translate(el) {
-  const val = getI18nValue(el.dataset.i18n)?.[document.documentElement.lang];
+  const entry = el.dataset.i18n.split('.').reduce((obj, part) => obj?.[part], I18N);
+  const val = entry?.[document.documentElement.lang];
   if (!val) return;
   if (/<[a-z][\s\S]*>/i.test(val)) {
     el.innerHTML = val;
@@ -51,12 +48,8 @@ function initTheme() {
   btn.setAttribute('aria-pressed', root.dataset.theme === 'dark');
   btn.addEventListener('click', () => {
     const dark = root.dataset.theme !== 'dark';
-    if (dark) {
-      root.dataset.theme = 'dark';
-    } else {
-      delete root.dataset.theme;
-    }
-    localStorage.setItem('pleasance-theme', dark ? 'dark' : 'light');
+    root.dataset.theme = dark ? 'dark' : 'light';
+    localStorage.setItem('pleasance-theme', root.dataset.theme);
     btn.setAttribute('aria-pressed', dark);
   });
 }
