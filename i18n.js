@@ -19,6 +19,8 @@ const I18N = {
   skip: { de: 'Zum Inhalt springen', en: 'Skip to content' },
 
   nav: {
+    label: { de: 'Hauptnavigation', en: 'Main navigation' },
+    home:  { de: 'Pleasance, zur Startseite', en: 'Pleasance, to the home page' },
     theme: { de: 'Dunkles Farbschema', en: 'Dark colour scheme' },
   },
   footer: {

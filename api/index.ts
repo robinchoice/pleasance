@@ -58,7 +58,7 @@ setInterval(() => {
 }, 60 * 60 * 1000)
 
 const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
-const tableCell = (value: string) => value.replace(/\|/g, '\\|').replace(/\r?\n/g, ' ')
+const tableCell = (value: string) => value.replace(/\|/g, '\\|').replace(/\r\n?|\n/g, ' ')
 
 const isContext = (value: unknown): value is [string, string][] =>
   Array.isArray(value) && value.length <= 12 && value.every((row) =>
@@ -77,6 +77,8 @@ async function github(path: string, method: string, token: string, body: unknown
       'User-Agent':           'pleasance-api',
     },
     body: JSON.stringify(body),
+    // Two calls stay within the Savor daemon's 60 s timeout.
+    signal: AbortSignal.timeout(20_000),
   })
   if (!response.ok) {
     throw new Error(`GitHub ${method} ${path}: ${response.status} ${await response.text()}`)
@@ -86,7 +88,7 @@ async function github(path: string, method: string, token: string, body: unknown
 app.post('/savor/feedback', bodyLimit({ maxSize: 5 * 1024 * 1024 }), async (c) => {
   // The Savor daemon sends JSON. Requiring it keeps browsers out: a cross-origin
   // JSON request needs a CORS preflight, which this route never answers.
-  if (!c.req.header('content-type')?.startsWith('application/json')) {
+  if (!c.req.header('content-type')?.toLowerCase().startsWith('application/json')) {
     return c.json({ error: 'Unsupported content type' }, 415)
   }
 

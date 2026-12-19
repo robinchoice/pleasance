@@ -1,9 +1,10 @@
 'use strict';
 
 // ── i18n ───────────────────────────────────────────────────────────────────
+const lookup = (key) => key.split('.').reduce((obj, part) => obj?.[part], I18N)?.[document.documentElement.lang];
+
 function translate(el) {
-  const entry = el.dataset.i18n.split('.').reduce((obj, part) => obj?.[part], I18N);
-  const val = entry?.[document.documentElement.lang];
+  const val = lookup(el.dataset.i18n);
   if (!val) return;
   if (/<[a-z][\s\S]*>/i.test(val)) {
     el.innerHTML = val;
@@ -18,6 +19,7 @@ function applyLanguage(lang) {
 
   // Translate all [data-i18n] elements
   document.querySelectorAll('[data-i18n]').forEach(translate);
+  document.querySelectorAll('[data-i18n-label]').forEach(el => el.setAttribute('aria-label', lookup(el.dataset.i18nLabel)));
 
   // App screenshots with an English version
   document.querySelectorAll('img[data-en-src]').forEach(img => {
