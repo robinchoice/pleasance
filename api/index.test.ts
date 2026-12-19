@@ -1,6 +1,6 @@
 // Tests the API through its interface: app.request() with the same headers the
 // Savor daemon sends. /savor/feedback talks to a fake GitHub.
-import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
 
 const githubRequests: { method: string, path: string, body: any }[] = []
 const github = Bun.serve({
@@ -59,9 +59,9 @@ describe('/savor/feedback', () => {
   describe('with a token', () => {
     beforeAll(() => { process.env.GITHUB_SAVOR_FEEDBACK_TOKEN = 'test-token' })
     afterAll(() => { delete process.env.GITHUB_SAVOR_FEEDBACK_TOKEN })
+    beforeEach(() => { githubRequests.length = 0 })
 
     test('files an issue with the screenshot and a context table', async () => {
-      githubRequests.length = 0
       const screenshot = `data:image/png;base64,${Buffer.from('png').toString('base64')}`
       const response = await feedback({ ...valid, screenshot, context: [['A | B', 'line\nbreak']] })
       expect(response.status).toBe(200)
@@ -77,14 +77,12 @@ describe('/savor/feedback', () => {
     })
 
     test('truncates long titles by grapheme', async () => {
-      githubRequests.length = 0
       const text = '👍'.repeat(80)
       expect((await feedback({ ...valid, text })).status).toBe(200)
       expect(githubRequests[0].body.title).toBe(`${'👍'.repeat(69)}…`)
     })
 
     test('keeps long emoji titles under the GitHub length limit', async () => {
-      githubRequests.length = 0
       const text = '👩‍💻'.repeat(80)
       expect((await feedback({ ...valid, text })).status).toBe(200)
       expect(githubRequests[0].body.title).toBe(`${'👩‍💻'.repeat(50)}…`)
