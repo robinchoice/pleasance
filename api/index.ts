@@ -184,8 +184,10 @@ app.post('/savor/feedback', bodyLimit({ maxSize: 5 * 1024 * 1024 }), async (c) =
     })
   } catch (error) {
     // Failed sends must not use up the hourly cap during a GitHub outage,
-    // unless a screenshot already landed in the repo or the hourly reset ran meanwhile.
-    if (!committed && countedIn === feedbackWindow) feedbackThisHour--
+    // unless a screenshot already landed in the repo, a timed-out call may still have
+    // gone through on GitHub's side, or the hourly reset ran meanwhile.
+    const timedOut = error instanceof DOMException && error.name === 'TimeoutError'
+    if (!committed && !timedOut && countedIn === feedbackWindow) feedbackThisHour--
     console.error('GitHub error:', error)
     Sentry.captureException(error)
     return c.json({ error: 'Send failed' }, 502)

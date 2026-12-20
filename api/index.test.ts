@@ -3,13 +3,11 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
 
 const githubRequests: { method: string, path: string, body: any }[] = []
-const github = Bun.serve({
-  port: 0,
-  async fetch(request) {
-    githubRequests.push({ method: request.method, path: new URL(request.url).pathname, body: await request.json() })
-    return Response.json({ ok: true }, { status: 201 })
-  },
-})
+async function fakeGithub(request: Request) {
+  githubRequests.push({ method: request.method, path: new URL(request.url).pathname, body: await request.json() })
+  return Response.json({ ok: true }, { status: 201 })
+}
+const github = Bun.serve({ port: 0, fetch: fakeGithub })
 process.env.GITHUB_API_URL = `http://localhost:${github.port}`
 delete process.env.GITHUB_SAVOR_FEEDBACK_TOKEN
 const { app } = await import('./index.ts')
@@ -33,6 +31,7 @@ describe('/savor/feedback', () => {
   test('only accepts JSON', async () => {
     const response = await feedback(valid, { 'Content-Type': 'text/plain' })
     expect(response.status).toBe(415)
+    expect((await feedback(valid, { 'Content-Type': 'Application/JSON; charset=utf-8' })).status).toBe(503)
   })
 
   test('validates text, context and screenshot', async () => {
@@ -59,11 +58,14 @@ describe('/savor/feedback', () => {
   describe('with a token', () => {
     beforeAll(() => { process.env.GITHUB_SAVOR_FEEDBACK_TOKEN = 'test-token' })
     afterAll(() => { delete process.env.GITHUB_SAVOR_FEEDBACK_TOKEN })
-    beforeEach(() => { githubRequests.length = 0 })
+    beforeEach(() => {
+      githubRequests.length = 0
+      github.reload({ fetch: fakeGithub })
+    })
 
     test('files an issue with the screenshot and a context table', async () => {
       const screenshot = `data:image/png;base64,${Buffer.from('png').toString('base64')}`
-      const response = await feedback({ ...valid, screenshot, context: [['A | B', 'line\nbreak']] })
+      const response = await feedback({ ...valid, screenshot, context: [['A | B', 'line\nbreak'], ['CR', 'a\r\nb\rc']] })
       expect(response.status).toBe(200)
       expect(githubRequests.map((r) => [r.method, r.path.replace(/[0-9a-f-]{36}/, 'UUID')])).toEqual([
         ['PUT', '/repos/robinchoice/savor-feedback/contents/screenshots/UUID.png'],
@@ -74,6 +76,7 @@ describe('/savor/feedback', () => {
       expect(issue.labels).toEqual(['bug', 'feedback'])
       expect(issue.body).toContain('![Screenshot](https://github.com/robinchoice/savor-feedback/blob/main/screenshots/')
       expect(issue.body).toContain('| A \\| B | line break |')
+      expect(issue.body).toContain('| CR | a b c |')
     })
 
     test('truncates long titles by grapheme', async () => {
