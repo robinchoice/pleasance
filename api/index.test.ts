@@ -28,7 +28,7 @@ test('GET / answers ok', async () => {
 describe('/savor/feedback', () => {
   const valid = { text: 'Button does nothing\n\nSteps: click it', context: [['Agents', 'claude 2.1']] }
 
-  test('only accepts JSON', async () => {
+  test('accepts JSON content types case-insensitively and rejects others', async () => {
     const response = await feedback(valid, { 'Content-Type': 'text/plain' })
     expect(response.status).toBe(415)
     expect((await feedback(valid, { 'Content-Type': 'Application/JSON; charset=utf-8' })).status).toBe(503)
