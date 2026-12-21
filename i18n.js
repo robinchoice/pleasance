@@ -32,9 +32,27 @@ const I18N = {
   home: {
     h1:   { de: 'Software, die dir gehört.', en: 'Software that\'s yours.' },
     lead: {
-      de: 'Quelloffen, selbst betreibbar, deine Daten bleiben deine: gebaut von <a href="https://www.linkedin.com/in/robinwahl359">Robin&nbsp;Wahl</a> aus Freiburg mit KI-Agenten.',
-      en: 'Open source, self-hostable, your data stays yours: built by <a href="https://www.linkedin.com/in/robinwahl359">Robin&nbsp;Wahl</a> from Freiburg, Germany, with AI agents.',
+      de: 'Hi, ich bin <a href="https://www.linkedin.com/in/robinwahl359">Robin Wahl</a> aus Freiburg. Meine Apps sind quelloffen. Du kannst sie ändern und selbst betreiben.',
+      en: 'Hi, I’m <a href="https://www.linkedin.com/in/robinwahl359">Robin Wahl</a> from Freiburg, Germany. My apps are open source. You can change them and run them yourself.',
     },
+    music: {
+      de: 'Schick mir einen Song über <a href="#songgate" aria-haspopup="dialog">Songgate</a>. Wenn’s dein eigener ist, kannst du mir in <a href="#musichub" aria-haspopup="dialog">Music Hub</a> zeigen, was bei 1:43 mit dem Bass passiert.',
+      en: 'Send me a song via <a href="#songgate" aria-haspopup="dialog">Songgate</a>. If it’s one of yours, show me what happens to the bass at 1:43 in <a href="#musichub" aria-haspopup="dialog">Music Hub</a>.',
+    },
+    food: {
+      de: 'Und wenn du weißt, wo es den besten Döner gibt, sag’s mir auf <a href="#doener" aria-haspopup="dialog">Lieblingsdöner</a>.',
+      en: 'And if you know where to get the best döner, tell me on <a href="#doener" aria-haspopup="dialog">Lieblingsdöner</a>.',
+    },
+    build: {
+      de: 'In <a href="#savor" aria-haspopup="dialog">Savor</a> programmiere ich mit KI-Agenten.',
+      en: 'I build all of this with AI agents in <a href="#savor" aria-haspopup="dialog">Savor</a>.',
+    },
+    avatar: {
+      de: 'Robins GitHub-Profilbild als ASCII-Grafik. Ein Fluggerät mit ausgebreiteten Flügeln.',
+      en: 'Robin’s GitHub avatar in ASCII. A flying machine with outstretched wings.',
+    },
+    back: { de: 'Zurück', en: 'Back' },
+    terminal: { de: 'Terminalansicht', en: 'Terminal view' },
   },
 
   apps: {
