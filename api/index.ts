@@ -81,7 +81,7 @@ async function github(path: string, method: string, token: string, body: unknown
     signal: AbortSignal.timeout(20_000),
   })
   if (!response.ok) {
-    throw new Error(`GitHub ${method} ${path}: ${response.status} ${await response.text()}`)
+    throw new Error(`GitHub ${method} ${path}: ${response.status} ${await response.text().catch(() => '')}`)
   }
 }
 

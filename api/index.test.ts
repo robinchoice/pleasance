@@ -91,9 +91,11 @@ describe('/savor/feedback', () => {
       expect(githubRequests[0].body.title).toBe(`${'👩‍💻'.repeat(50)}…`)
     })
 
-    test('reports GitHub failures as 502', async () => {
+    test('reports GitHub failures as 502 without using up the hourly cap', async () => {
       github.reload({ fetch: () => new Response('nope', { status: 500 }) })
-      expect((await feedback(valid)).status).toBe(502)
+      for (let i = 0; i < 30; i++) expect((await feedback(valid)).status).toBe(502)
+      github.reload({ fetch: fakeGithub })
+      expect((await feedback(valid)).status).toBe(200)
     })
   })
 })
